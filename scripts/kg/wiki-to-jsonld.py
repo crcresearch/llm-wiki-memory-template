@@ -219,6 +219,19 @@ def process_edge_value(v, title_uri_map=None):
     if v is None or v == '':
         return None
     if isinstance(v, str):
+        # A string edge field may pack SEVERAL links into one quoted value --
+        # `related: "[[A]], [[B]], [[C]]"` -- which is legal, schema-conformant
+        # frontmatter (both string and list forms are; see llm-wiki-colab#3).
+        # value_to_ref alone runs a first-match regex and would keep only [[A]],
+        # silently dropping the rest from the graph. findall keeps every target;
+        # a single-link string still returns a single ref, so existing output
+        # is unchanged for the common case.
+        links = WIKILINK_RE.findall(v)
+        if len(links) > 1:
+            return [value_to_ref('[[' + t + ']]', title_uri_map) for t in links]
+        gh = GITHUB_LINK_RE.findall(v)
+        if not links and len(gh) > 1:
+            return [value_to_ref('[' + d + '](' + t + ')', title_uri_map) for d, t in gh]
         if '[[' in v or GITHUB_LINK_RE.search(v):
             return value_to_ref(v, title_uri_map)
         return None
