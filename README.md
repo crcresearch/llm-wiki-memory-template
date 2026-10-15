@@ -1,5 +1,13 @@
 # llm-wiki-memory-template
 
+> **This repository is no longer maintained.** Development moved to
+> [LA3D-LLM-Agents/llm-wiki-colab](https://github.com/LA3D-LLM-Agents/llm-wiki-colab),
+> a plugin-based successor to this template. Use that repository for new projects.
+> This one stays online, unchanged, because published work refers to it: the tutor in
+> [chrissweet/microelectronics-tutor-demo](https://github.com/chrissweet/microelectronics-tutor-demo)
+> and the Gateways 2026 paper *A Wiki-Grounded Educational Gateway for Course-Aware Socratic LLM
+> Tutoring* (https://doi.org/10.1145/3859208.3859222) were built on this version.
+
 A template repository for the [llm-wiki pattern](https://github.com/tobi/llm-wiki), with optional overlays for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Cursor](https://docs.cursor.com/). The llm-wiki layer is agent-agnostic, so the same template also works in minimal mode for OpenCode, Pi, OpenInterpreter, or any agent you write yourself.
 
 The pattern this template implements is described in [Beyond Memory](https://doi.org/10.5281/zenodo.21213175) (Saboia Moreira et al., 2026, Zenodo concept DOI that resolves to the latest version), with a project-facing overview at the [Wiki-Grounded Research Agent](https://la3d.github.io/WGRA) flyer.
