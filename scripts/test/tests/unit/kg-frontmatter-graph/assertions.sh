@@ -143,6 +143,11 @@ assert \"$target\" in ids(v), f\"expected $target, got {ids(v)}\"
 assert_edge "Concept-A extends Concept-B"    Concept-A extends    Concept-B
 assert_edge "Concept-A supports Concept-B"   Concept-A supports   Concept-B
 assert_edge "Concept-A related Source-X"     Concept-A related    Source-X
+# Concept-A's `related` is deliberately a MULTI-LINK STRING ("[[Source-X]], [[Concept-B]]").
+# Every target must reach the graph; the pre-fix extractor kept only the first
+# (LA3D-LLM-Agents/llm-wiki-colab#3 — measured 61% edge loss on a string-style wiki).
+assert_edge "Concept-A related Concept-B (2nd target of a multi-link string)" \
+    Concept-A related Concept-B
 assert_edge "Concept-A up Home"              Concept-A up         Home
 assert_edge "Concept-B criticizes Concept-A" Concept-B criticizes Concept-A
 assert_edge "Concept-B source Source-X"      Concept-B source     Source-X
